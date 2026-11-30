@@ -14,5 +14,8 @@ window.SITE_DATA = {
   whatsapp: "https://wa.me/79000000000",
   telegram: "https://t.me/stomatology_demo",
   max: "https://max.ru",
-  email: "info@stom-sovetsk.ru"
+  email: "info@stom-sovetsk.ru",
+  // Ссылки на карту и построение маршрута (Конструктор карт Яндекса)
+  mapEmbedUrl: "https://yandex.ru/map-widget/v1/?um=constructor%3A4644670f6b832ebbd48cc6c027ed815bd207a7a6e0f6fa4f35729dad1a551420&source=constructor",
+  routeUrl: "https://yandex.ru/maps/?um=constructor%3A4644670f6b832ebbd48cc6c027ed815bd207a7a6e0f6fa4f35729dad1a551420"
 };

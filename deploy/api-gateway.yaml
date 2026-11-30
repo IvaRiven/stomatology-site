@@ -1,0 +1,46 @@
+openapi: 3.0.0
+info:
+  title: stomatology-site
+  version: 1.0.0
+paths:
+  /api/contact:
+    post:
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: d4es0ckkkcq8tris0v03
+        payload_format_version: '1.0'
+      responses:
+        '200':
+          description: OK
+  /:
+    x-yc-apigateway-any-method:
+      x-yc-apigateway-integration:
+        type: http
+        url: https://stomatology-site-ivariven-2026.website.yandexcloud.net/
+        headers:
+          Host: stomatology-site-ivariven-2026.website.yandexcloud.net
+          '*': '*'
+        query:
+          '*': '*'
+      responses:
+        '200':
+          description: OK
+  /{path+}:
+    x-yc-apigateway-any-method:
+      x-yc-apigateway-integration:
+        type: http
+        url: https://stomatology-site-ivariven-2026.website.yandexcloud.net/{path}
+        headers:
+          Host: stomatology-site-ivariven-2026.website.yandexcloud.net
+          '*': '*'
+        query:
+          '*': '*'
+      parameters:
+        - name: path
+          in: path
+          required: false
+          schema:
+            type: string
+      responses:
+        '200':
+          description: OK

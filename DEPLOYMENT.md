@@ -344,7 +344,8 @@ yc serverless api-gateway create stomatology-gateway --spec deploy\api-gateway.y
 - `git remote origin`: `https://github.com/IvaRiven/stomatology-site.git`
 - Ветка: `main`, she follows `origin/main`
 - Конфигурация Яндекс добавлена коммитом `a6e3444 Add Yandex Cloud deployment configuration`
-- Последний задеплоенный коммит: `ef1b122 style: update services section grid layout` (3 новые услуги, 3-колоночная сетка; `index.html` загружен в бакет 01.12.2026)
+- Последний задеплоенный коммит: `5754467 feat: update medical license details` (реквизиты лицензии; `index.html` и `site-data.js` загружены в бакет 01.12.2026)
+- Предыдущий деплой: `ef1b122 style: update services section grid layout` (3 новые услуги, 3-колоночная сетка)
 
 ### 7.2. Проверка подключения
 

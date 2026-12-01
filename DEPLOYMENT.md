@@ -249,7 +249,7 @@ $sk = "___AWS_SECRET_ACCESS_KEY___"
   --entrypoint index.handler `
   --source-path deploy\function `
   --service-account-id $sa `
-  --environment "LEADS_BUCKET=stomatology-leads-ivariven-2026,AWS_ACCESS_KEY_ID=$ak,AWS_SECRET_ACCESS_KEY=$sk" `
+  --environment "LEADS_BUCKET=stomatology-leads-ivariven-2026,AWS_ACCESS_KEY_ID=$ak,AWS_SECRET_ACCESS_KEY=$sk,SMTP_HOST=smtp.yandex.ru,SMTP_PORT=465,SMTP_SECURE=true,SMTP_USER=ivarivenn@yandex.ru,SMTP_PASS=___ПАРОЛЬ_ПРИЛОЖЕНИЯ___,CONTACT_TO_EMAIL=ipadalko@mail.ru" `
   --execution-timeout 10s `
   --memory 128MB
 ```
@@ -262,7 +262,7 @@ yc serverless function invoke `
   --data '{"name":"Test","contact":"+79991234567","channel":"phone","message":"test","consent":true}'
 ```
 
-Ожидается: `{"statusCode":200,...,"body":"{\"ok\":true,\"mode\":\"saved\"}"}`
+Ожидается: `{"statusCode":200,...,"body":"{\"ok\":true,\"mode\":\"smtp\"}"}` (если SMTP настроен, см. 6.3). Если SMTP не настроен — режим `saved`.
 
 ### 6.2. Если потерял/сбросил static access key
 
@@ -285,20 +285,35 @@ yc iam access-key list --service-account-id $sa
 yc iam access-key delete <KEY_ID>
 ```
 
-### 6.3. Чтобы включить отправку писем на email
+### 6.3. Отправка писем на email — НАСТРОЕНА И РАБОТАЕТ
 
-Добавь в `--environment` (вместе с тремя переменными выше):
+Текущие значения:
 
+| Переменная | Значение |
+|---|---|
+| `SMTP_HOST` | `smtp.yandex.ru` |
+| `SMTP_PORT` | `465` |
+| `SMTP_SECURE` | `true` |
+| `SMTP_USER` | `ivarivenn@yandex.ru` |
+| `SMTP_PASS` | пароль приложения Яндекса (имя `i1v9a7n4i1v9a7n4`). **Сам пароль здесь не хранится** — он задан в переменных окружения функции |
+| `CONTACT_TO_EMAIL` | `ipadalko@mail.ru` |
+
+Проверено 01 декабря 2026: тестовая заявка вернула `{"ok":true,"mode":"smtp"}` и письмо пришло на `ipadalko@mail.ru`.
+
+⚠️ Если пересоздаёшь версию функции, обязательно передай **все** переменные из раздела 6.1, иначе SMTP отключится. Текущие значения можно прочитать командой:
+
+```powershell
+$ver = & "$env:USERPROFILE\yandex-cloud\bin\yc.exe" serverless function version get --id d4egfda1l9meo0r35g4p --format json | ConvertFrom-Json
+$ver.environment.PSObject.Properties | ForEach-Object { "$($_.Name)=<есть значение>" }
 ```
-SMTP_HOST=smtp.yandex.ru
-SMTP_PORT=465
-SMTP_SECURE=true
-SMTP_USER=твой_ящик@yandex.ru
-SMTP_PASS=пароль_приложения
-CONTACT_TO_EMAIL=почта_кабинета@yandex.ru
-```
 
-⚠️ Для Яндекс.Почты нужен **пароль приложения**, а не основной пароль. После этого режим ответа станет `smtp`.
+Если письма вдруг перестанут приходить с ошибкой `EAUTH`:
+
+1. Открой https://mail.yandex.ru/?dpda=yes#setup/client
+2. Включи **«С сервера imap.yandex.ru по протоколу IMAP»** и **«Пароли приложений и OAuth-токены»**, сохрани.
+3. При необходимости создай новый пароль приложения в https://passport.yandex.ru/security/app-passwords и обнови `SMTP_PASS`.
+
+Заявка всегда сохраняется в приватный бакет **до** попытки отправки письма, поэтому при сбое SMTP она не теряется.
 
 ### 6.4. Если менял `deploy/api-gateway.yaml`
 

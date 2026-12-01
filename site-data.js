@@ -5,17 +5,18 @@
 window.SITE_DATA = {
   siteName: "Стоматологический кабинет",
   city: "Советск, Калининградская область",
-  doctorName: "[Укажите ФИО врача]",
+  doctorName: "Падалко И.",
   phone: "+7 (900) 000-00-00",
-  address: "[Укажите точный адрес]",
+  address: "улица Ломоносова, 2",
   license: "[Укажите номер, дату и орган, выдавший лицензию]",
-  legalLine: "ИП [ФИО] · Стоматология общей практики · Лицензия: [реквизиты]",
+  legalLine: "ИП Падалко И · Стоматология общей практики · Лицензия: [указать реквизиты]",
   // Демо-ссылки для предпросмотра — перед публикацией замените на реальные аккаунты (или оставьте "", чтобы скрыть кнопку).
   whatsapp: "https://wa.me/79000000000",
   telegram: "https://t.me/stomatology_demo",
   max: "https://max.ru",
   email: "info@stom-sovetsk.ru",
-  // Ссылки на карту и построение маршрута (Конструктор карт Яндекса)
-  mapEmbedUrl: "https://yandex.ru/map-widget/v1/?um=constructor%3A4644670f6b832ebbd48cc6c027ed815bd207a7a6e0f6fa4f35729dad1a551420&source=constructor",
-  routeUrl: "https://yandex.ru/maps/?um=constructor%3A4644670f6b832ebbd48cc6c027ed815bd207a7a6e0f6fa4f35729dad1a551420"
+  // Встроенная карта: обычный виджет с меткой кабинета (без экрана конструктора).
+  mapEmbedUrl: "https://yandex.ru/map-widget/v1/?ll=21.886011%2C55.078809&z=16&pt=21.886011,55.078809,pm2rdm",
+  // Прямая ссылка на построение маршрута до кабинета (без экрана конструктора).
+  routeUrl: "https://yandex.ru/maps/?rtext=~%D0%A1%D0%BE%D0%B2%D0%B5%D1%82%D1%81%D0%BA%2C%20%D1%83%D0%BB%D0%B8%D1%86%D0%B0%20%D0%9B%D0%BE%D0%BC%D0%BE%D0%BD%D0%BE%D1%81%D0%BE%D0%B2%D0%B0%2C%202&rtt=auto&ll=21.886011%2C55.078809&z=16"
 };

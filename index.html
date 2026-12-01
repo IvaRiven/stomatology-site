@@ -56,14 +56,15 @@ header.scrolled .nav:not(.open){height:68px}
 .services{padding:95px 0;background:#eef2f6}
 .section-head{display:flex;justify-content:space-between;align-items:end;gap:35px;margin-bottom:38px}
 .section-head p{max-width:360px;color:var(--muted);font-size:13px;margin:0}
-.service-layout{display:grid;grid-template-columns:1.1fr .9fr;gap:34px;align-items:stretch}
-.service-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}
-.service{padding:25px 22px;background:rgba(255,255,255,.86);border:1px solid #dfe6ee;border-radius:17px;min-height:170px}
-.service-icon{font:26px var(--serif);color:var(--green);margin-bottom:18px}
+.service-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;align-items:stretch}
+.service{padding:25px 22px;background:rgba(255,255,255,.86);border:1px solid #dfe6ee;border-radius:17px;min-height:178px;display:flex;flex-direction:column}
+.service-icon{font:26px var(--serif);color:var(--green);margin-bottom:16px}
+.service h3{font-size:23px;margin-bottom:10px}
 .service p{font-size:12px;color:var(--muted);margin:0}
-.photo-card{min-height:350px;border-radius:20px;overflow:hidden;background:#dce4ec}
+.service-photo-wrap{grid-column:span 2;display:flex;flex-direction:column}
+.photo-card{flex:1;min-height:185px;border-radius:17px;overflow:hidden;background:#dce4ec}
 .photo-card img{width:100%;height:100%;object-fit:cover;filter:saturate(.92) contrast(1.02)}
-.photo-caption{font-size:10px;color:#7c8894;margin-top:12px}
+.photo-caption{font-size:10px;color:#7c8894;margin-top:9px}
 .doctor{padding:110px 0}
 .doctor-grid{display:grid;grid-template-columns:.92fr 1.08fr;gap:9%;align-items:center}
 .doctor-photo{
@@ -175,7 +176,7 @@ footer .brand-sub{color:#bdc8d4}footer .tooth{border-color:#9eb1c4;color:#d2dde8
  .intro-grid,.doctor-grid,.details-grid,.contact-grid{grid-template-columns:1fr;gap:38px}
  .doctor-photo{max-width:430px}.doctor-grid .doctor-copy{order:-1}
  .section-head{display:block}.section-head p{margin-top:15px}
- .service-layout{grid-template-columns:1fr}.photo-card{min-height:280px}
+ .service-grid{grid-template-columns:1fr 1fr}.service-photo-wrap{grid-column:span 1}.photo-card{min-height:190px}
  .detail-photo{height:280px}.value-grid{grid-template-columns:1fr;gap:25px}
 }
 @media(max-width:560px){
@@ -186,7 +187,7 @@ footer .brand-sub{color:#bdc8d4}footer .tooth{border-color:#9eb1c4;color:#d2dde8
  .hero:after{top:72px;width:100%;opacity:.35;border-radius:0;background-image:linear-gradient(0deg,#f6f8fa 0%,rgba(246,248,250,.08) 80%),url('assets/hero.jpg');background-position:60% center}
  .hero-content{padding-bottom:20px}h1{font-size:48px}.hero-copy{font-size:14px}
  .hero-caption{margin-top:40px}.intro,.services,.doctor,.values,.contacts{padding:72px 0}
- .details{padding-bottom:72px}.service-grid{grid-template-columns:1fr}.service{min-height:0}
+ .details{padding-bottom:72px}.service-grid{grid-template-columns:1fr}.service{min-height:0}.photo-card{min-height:220px}
  .doctor-photo{max-width:100%}.detail-list,.contact-details{grid-template-columns:1fr}
  .mapbox{height:290px}.map-bar{flex-direction:column;align-items:flex-start}
  .footer-row{align-items:flex-start;flex-direction:column}.legal{text-align:left}
@@ -225,14 +226,15 @@ footer .brand-sub{color:#bdc8d4}footer .tooth{border-color:#9eb1c4;color:#d2dde8
  <section class="services" id="services">
   <div class="wrap">
    <div class="section-head"><div><div class="kicker">Направления работы</div><h2>Услуги кабинета</h2></div><p>Основные направления стоматологии общей практики. Тактика лечения определяется после осмотра и оценки клинической ситуации.</p></div>
-   <div class="service-layout">
-    <div class="service-grid">
-     <article class="service"><div class="service-icon">◌</div><h3>Лечение кариеса</h3><p>Восстановление поражённых тканей зуба с учётом клинической картины.</p></article>
-     <article class="service"><div class="service-icon">◇</div><h3>Лечение пульпита</h3><p>Эндодонтическое лечение при воспалении пульпы по показаниям.</p></article>
-     <article class="service"><div class="service-icon">⌁</div><h3>Лечение периодонтита</h3><p>Лечение воспалительных процессов в тканях вокруг корня зуба.</p></article>
-     <article class="service"><div class="service-icon">✧</div><h3>Профессиональная гигиена</h3><p>Удаление зубного налёта и рекомендации по индивидуальному уходу.</p></article>
-    </div>
-    <div><div class="photo-card"><img src="assets/instruments.jpg" alt="Стоматологические инструменты на светлой поверхности"></div><div class="photo-caption">Иллюстративная фотография. Будет заменена реальным снимком кабинета.</div></div>
+   <div class="service-grid">
+    <article class="service"><div class="service-icon">◌</div><h3>Лечение кариеса</h3><p>Восстановление поражённых тканей зуба с учётом клинической картины.</p></article>
+    <article class="service"><div class="service-icon">◇</div><h3>Лечение пульпита</h3><p>Эндодонтическое лечение при воспалении пульпы по показаниям.</p></article>
+    <article class="service"><div class="service-icon">⌁</div><h3>Лечение периодонтита</h3><p>Лечение воспалительных процессов в тканях вокруг корня зуба.</p></article>
+    <article class="service"><div class="service-icon">✧</div><h3>Профессиональная гигиена</h3><p>Удаление зубного налёта и рекомендации по индивидуальному уходу.</p></article>
+    <article class="service"><div class="service-icon">◈</div><h3>Эстетическая реставрация</h3><p>Восстановление формы, оттенка и устранение сколов композитными материалами с сохранением естественной анатомии зуба.</p></article>
+    <article class="service"><div class="service-icon">◎</div><h3>Подготовка к протезированию</h3><p>Устранение очагов воспаления, лечение и укрепление опорных зубов перед установкой коронок или протезов.</p></article>
+    <article class="service"><div class="service-icon">❖</div><h3>Санация полости рта</h3><p>Комплексное лечение, устранение очагов инфекции и профессиональная гигиена перед имплантацией и хирургическими вмешательствами.</p></article>
+    <div class="service-photo-wrap"><div class="photo-card"><img src="assets/instruments.jpg" alt="Стоматологические инструменты на светлой поверхности"></div><div class="photo-caption">Иллюстративная фотография. Будет заменена реальным снимком кабинета.</div></div>
    </div>
   </div>
  </section>
@@ -617,4 +619,5 @@ if(contactForm){
 
 document.getElementById('year').textContent=new Date().getFullYear();
 </script>
-</body></html>
+</body>
+</html>

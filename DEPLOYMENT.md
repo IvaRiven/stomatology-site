@@ -32,7 +32,7 @@
 | WhatsApp | `https://wa.me/79114631029` |
 | Telegram | `https://t.me/stomcabinet` |
 | Email | `ipadalko@mail.ru` (`mailto:`) |
-| MAX | пока скрыт — у MAX нет ссылки по номеру; нужно получить ссылку профиля из приложения (`Контакты → + → Пригласить по ссылке`) и записать её в `max` |
+| MAX | `https://max.ru/u/f9LHodD0cOImKCXRH27OvsExwRWU-HNxbLHnoBsnHwX_SKZjv7zzD8Fyv_o` (ссылка профиля из приложения) |
 
 ---
 

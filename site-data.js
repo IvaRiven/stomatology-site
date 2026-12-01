@@ -13,8 +13,7 @@ window.SITE_DATA = {
   // Рабочие контакты. Если ссылку оставить пустой, соответствующая кнопка не отображается.
   whatsapp: "https://wa.me/79114631029",
   telegram: "https://t.me/stomcabinet",
-  // MAX не поддерживает ссылку по номеру — вставьте ссылку профиля из приложения: Контакты → + → Пригласить по ссылке.
-  max: "",
+  max: "https://max.ru/u/f9LHodD0cOImKCXRH27OvsExwRWU-HNxbLHnoBsnHwX_SKZjv7zzD8Fyv_o",
   email: "ipadalko@mail.ru",
   // Встроенная карта: обычный виджет с меткой кабинета (без экрана конструктора).
   mapEmbedUrl: "https://yandex.ru/map-widget/v1/?ll=21.886011%2C55.078809&z=16&pt=21.886011,55.078809,pm2rdm",

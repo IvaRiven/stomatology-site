@@ -63,8 +63,8 @@ header.scrolled .nav:not(.open){height:68px}
 .service p{font-size:12px;color:var(--muted);margin:0}
 .service-photo-wrap{grid-column:span 2;display:flex;flex-direction:column}
 .photo-card{position:relative;flex:1;min-height:232px;border-radius:17px;border:1px solid #dfe6ee;overflow:hidden;background:#dce4ec}
-.photo-card::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(228,235,242,.08) 0%,rgba(56,81,107,.06) 100%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}
-.photo-card img{width:100%;height:100%;object-fit:cover;object-position:54% 84%;filter:saturate(.84) contrast(1.04) brightness(1.02) hue-rotate(-3deg)}
+.photo-card::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(228,235,242,.06) 0%,rgba(56,81,107,.05) 100%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}
+.photo-card img{width:100%;height:100%;object-fit:cover;object-position:center 52%;filter:saturate(.88) contrast(1.03) brightness(1.01)}
 .doctor{padding:110px 0}
 .doctor-grid{display:grid;grid-template-columns:.92fr 1.08fr;gap:9%;align-items:center}
 .doctor-photo{
@@ -91,8 +91,8 @@ header.scrolled .nav:not(.open){height:68px}
 .signature{font:24px var(--serif);margin-top:28px}
 .details{padding:0 0 100px}
 .details-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:34px;align-items:center}
-.detail-photo{height:300px;border-radius:20px;overflow:hidden;background:#dce4ec}
-.detail-photo img{width:100%;height:100%;object-fit:cover;filter:saturate(.92) contrast(1.02)}
+.detail-photo{aspect-ratio:4 / 3;height:auto;border-radius:20px;border:1px solid #dfe6ee;overflow:hidden;background:#dce4ec;box-shadow:0 10px 28px rgba(35,44,53,.05)}
+.detail-photo img{width:100%;height:100%;object-fit:cover;object-position:center center;filter:saturate(.86) contrast(1.03) brightness(1.02)}
 .detail-copy{padding:10px 0}
 .detail-list{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:28px}
 .detail-item{border-top:1px solid var(--line);padding-top:13px}
@@ -110,6 +110,7 @@ header.scrolled .nav:not(.open){height:68px}
 .contact-item{padding-top:12px;border-top:1px solid var(--line)}
 .contact-item span{display:block;font-size:9px;letter-spacing:.17em;text-transform:uppercase;color:var(--muted);margin-bottom:7px}
 .contact-item strong{font:19px var(--serif);font-weight:400}
+.contact-item strong[data-address]{display:block;font-size:16px;line-height:1.4}
 .contact-item strong[data-license]{display:block;font-size:14px;line-height:1.45}
 .map-card{border-radius:20px;overflow:hidden;border:1px solid var(--line);background:#fff;box-shadow:0 10px 30px rgba(35,44,53,.05)}
 .mapbox{position:relative;height:360px;background:linear-gradient(135deg,#e4ebf2,#f1f5f9)}
@@ -177,8 +178,8 @@ footer .brand-sub{color:#bdc8d4}footer .tooth{border-color:#9eb1c4;color:#d2dde8
  .intro-grid,.doctor-grid,.details-grid,.contact-grid{grid-template-columns:1fr;gap:38px}
  .doctor-photo{max-width:430px}.doctor-grid .doctor-copy{order:-1}
  .section-head{display:block}.section-head p{margin-top:15px}
- .service-grid{grid-template-columns:1fr 1fr}.service-photo-wrap{grid-column:span 1}.photo-card{min-height:220px}.photo-card img{object-position:center 68%;transform:scale(1.08);transform-origin:68% 28%}
- .detail-photo{height:280px}.value-grid{grid-template-columns:1fr;gap:25px}
+ .service-grid{grid-template-columns:1fr 1fr}.service-photo-wrap{grid-column:span 1}.photo-card{min-height:220px}.photo-card img{object-position:center 50%}
+ .detail-photo{max-width:560px;width:100%;margin-inline:auto}.value-grid{grid-template-columns:1fr;gap:25px}
 }
 @media(max-width:560px){
  .wrap{width:calc(100% - 34px)}.nav:not(.open){height:72px}.brand{min-width:0}.brand-name{font-size:16px}.nav-action{display:none}
@@ -216,7 +217,7 @@ footer .brand-sub{color:#bdc8d4}footer .tooth{border-color:#9eb1c4;color:#d2dde8
  </section>
  <section class="intro">
   <div class="wrap intro-grid">
-   <div><div class="kicker">О практике</div><h2>Современная медицина с человеческим отношением.</h2></div>
+   <div><div class="kicker">О практике</div><h2>Современная медицина с бережным отношением.</h2></div>
    <div class="intro-copy">
     <p>Забота о здоровье полости рта начинается с внимательного осмотра и открытого диалога. На приёме мы обсуждаем состояние зубов, возможные варианты лечения и последовательность действий.</p>
     <p>Вы понимаете, что и зачем будет происходить. План и стоимость согласовываются до начала каждого этапа лечения.</p>
@@ -235,7 +236,7 @@ footer .brand-sub{color:#bdc8d4}footer .tooth{border-color:#9eb1c4;color:#d2dde8
     <article class="service"><div class="service-icon">◈</div><h3>Эстетическая реставрация</h3><p>Восстановление формы, оттенка и устранение сколов композитными материалами с сохранением естественной анатомии зуба.</p></article>
     <article class="service"><div class="service-icon">◎</div><h3>Подготовка к протезированию</h3><p>Устранение очагов воспаления, лечение и укрепление опорных зубов перед установкой коронок или протезов.</p></article>
     <article class="service"><div class="service-icon">❖</div><h3>Санация полости рта</h3><p>Комплексное лечение, устранение очагов инфекции и профессиональная гигиена перед имплантацией и хирургическими вмешательствами.</p></article>
-    <div class="service-photo-wrap"><div class="photo-card"><img src="public/assets/aistudio/instruments_new_b8c30af0.jpg" alt="Стоматологическая установка и инструменты в кабинете"></div></div>
+    <div class="service-photo-wrap"><div class="photo-card"><img src="public/assets/aistudio/rabochee_mesto_c6bcf0fe.jpg" alt="Рабочее место врача-стоматолога и стоматологическая установка"></div></div>
    </div>
   </div>
  </section>
@@ -244,16 +245,16 @@ footer .brand-sub{color:#bdc8d4}footer .tooth{border-color:#9eb1c4;color:#d2dde8
    <div class="doctor-photo"><img src="public/assets/aistudio/photo_2026-11-30_17-54-19_38c9c08f.jpg" alt="Врач-стоматолог на рабочем месте в кабинете"></div>
    <div class="doctor-copy">
     <div class="kicker">Личный приём</div><h2>В центре внимания — человек.</h2>
-    <p>Приём ведёт врач стоматологии общей практики. Важно не только выполнить процедуру, но и разобраться в ситуации, объяснить возможные варианты и согласовать план лечения.</p>
+    <p>Приём ведёт врач стоматолог общей практики. Важно не только выполнить процедуру, но и разобраться в ситуации, объяснить возможные варианты и согласовать план лечения.</p>
     <p>Можно задать вопросы, обсудить сомнения и спокойно принять решение — без спешки и ненужных процедур.</p>
-    <div class="signature" data-doctor-name>[ФИО врача]</div>
+    <div class="signature" data-doctor-name>Падалко Иван Иванович</div>
     <div class="doctor-note">Фотография и сведения о враче пока демонстрационные. Перед публикацией заменим портретом и проверенными данными об образовании, квалификации и стаже.</div>
    </div>
   </div>
  </section>
  <section class="details">
   <div class="wrap details-grid">
-   <div class="detail-photo"><img src="assets/interior-demo.jpg" alt="Светлый интерьер стоматологического кабинета"></div>
+   <div class="detail-photo"><img src="public/assets/aistudio/sterilizator_eda4daeb.jpg" alt="Вакуумный автоклав и стерильные инструменты в упаковке"></div>
    <div class="detail-copy"><div class="kicker">Важные детали</div><h2>Точность в работе. Забота в общении.</h2>
     <p class="muted">Спокойная атмосфера и последовательный подход помогают сосредоточиться на главном — здоровье полости рта.</p>
     <div class="detail-list">
@@ -279,7 +280,7 @@ footer .brand-sub{color:#bdc8d4}footer .tooth{border-color:#9eb1c4;color:#d2dde8
    <div><div class="kicker">Контакты</div><h2>Начнём с разговора.</h2><p class="muted">Приём в Советске по предварительной записи.</p>
     <div class="contact-details">
      <div class="contact-item"><span>Телефон</span><div class="phone-row"><strong data-phone>+7 (911) 463-10-29</strong><button type="button" class="copy-phone" id="copyPhoneBtn" hidden aria-label="Скопировать номер телефона">Копировать</button></div></div>
-     <div class="contact-item"><span>Адрес</span><strong data-address>[указать адрес]</strong></div>
+     <div class="contact-item"><span>Адрес</span><strong data-address>Калининградская область, г.&nbsp;Советск, ул.&nbsp;Ломоносова, д.&nbsp;2</strong></div>
      <div class="contact-item"><span>График</span><strong>По записи</strong></div>
      <div class="contact-item"><span>Лицензия</span><strong data-license>ЛО-39-01-001883 от 12.03.2018 г., выдана Министерством здравоохранения Калининградской области</strong></div>
     </div>

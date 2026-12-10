@@ -87,8 +87,14 @@ header.scrolled .nav:not(.open){height:68px}
 }
 .doctor-copy{max-width:520px}
 .doctor-copy p{color:var(--muted)}
-.doctor-note{margin-top:25px;padding-top:20px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
-.signature{font:24px var(--serif);margin-top:28px}
+.doctor-id{margin-top:26px}
+.signature{font:24px var(--serif);margin:0}
+.doctor-role{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--green-dark);font-weight:700;margin-top:5px}
+.doctor-creds{display:grid;gap:16px;margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.doctor-cred+.doctor-cred{padding-top:16px;border-top:1px solid var(--line)}
+.doctor-cred-title{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--green-dark);font-weight:700;margin-bottom:8px}
+.doctor-cred p{font-size:13px;line-height:1.55;color:var(--muted);margin:0 0 6px}
+.doctor-cred p:last-child{margin-bottom:0}
 .details{padding:0 0 100px}
 .details-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:34px;align-items:center}
 .detail-photo{aspect-ratio:4 / 3;height:auto;border-radius:20px;border:1px solid #dfe6ee;overflow:hidden;background:#dce4ec;box-shadow:0 10px 28px rgba(35,44,53,.05)}
@@ -111,7 +117,7 @@ header.scrolled .nav:not(.open){height:68px}
 .contact-item span{display:block;font-size:9px;letter-spacing:.17em;text-transform:uppercase;color:var(--muted);margin-bottom:7px}
 .contact-item strong{font:19px var(--serif);font-weight:400}
 .contact-item strong[data-address]{display:block;font-size:16px;line-height:1.4}
-.contact-item strong[data-license]{display:block;font-size:14px;line-height:1.45}
+.contact-item strong.contact-schedule,.contact-item strong[data-license]{display:block;font-size:14px;line-height:1.45}
 .map-card{border-radius:20px;overflow:hidden;border:1px solid var(--line);background:#fff;box-shadow:0 10px 30px rgba(35,44,53,.05)}
 .mapbox{position:relative;height:360px;background:linear-gradient(135deg,#e4ebf2,#f1f5f9)}
 .mapbox iframe{width:100%;height:100%;border:0;display:block}
@@ -247,8 +253,24 @@ footer .brand-sub{color:#bdc8d4}footer .tooth{border-color:#9eb1c4;color:#d2dde8
     <div class="kicker">Личный приём</div><h2>В центре внимания — человек.</h2>
     <p>Приём ведёт врач стоматолог общей практики. Важно не только выполнить процедуру, но и разобраться в ситуации, объяснить возможные варианты и согласовать план лечения.</p>
     <p>Можно задать вопросы, обсудить сомнения и спокойно принять решение — без спешки и ненужных процедур.</p>
-    <div class="signature" data-doctor-name>Падалко Иван Иванович</div>
-    <div class="doctor-note">Фотография и сведения о враче пока демонстрационные. Перед публикацией заменим портретом и проверенными данными об образовании, квалификации и стаже.</div>
+    <div class="doctor-id">
+     <div class="signature" data-doctor-name>Падалко Иван Иванович</div>
+     <div class="doctor-role">Врач-стоматолог</div>
+    </div>
+    <div class="doctor-creds">
+     <div class="doctor-cred">
+      <div class="doctor-cred-title">Образование</div>
+      <p>Каунасская медицинская академия, 1996&nbsp;г. Специальность — стоматология.</p>
+      <p>Резидентура, Каунасская медицинская академия, 1997&nbsp;г. Квалификация — врач стоматолог общей практики.</p>
+      <p>Имеется документ о признании иностранного образования в Российской Федерации.</p>
+     </div>
+     <div class="doctor-cred">
+      <div class="doctor-cred-title">Аккредитация</div>
+      <p>Специальность — стоматология общей практики.</p>
+      <p>Вид — периодическая.</p>
+      <p>Срок действия — до 18.07.2029.</p>
+     </div>
+    </div>
    </div>
   </div>
  </section>
@@ -281,7 +303,7 @@ footer .brand-sub{color:#bdc8d4}footer .tooth{border-color:#9eb1c4;color:#d2dde8
     <div class="contact-details">
      <div class="contact-item"><span>Телефон</span><div class="phone-row"><strong data-phone>+7 (911) 463-10-29</strong><button type="button" class="copy-phone" id="copyPhoneBtn" hidden aria-label="Скопировать номер телефона">Копировать</button></div></div>
      <div class="contact-item"><span>Адрес</span><strong data-address>Калининградская область, г.&nbsp;Советск, ул.&nbsp;Ломоносова, д.&nbsp;2</strong></div>
-     <div class="contact-item"><span>График</span><strong>По записи</strong></div>
+     <div class="contact-item"><span>График приёма</span><strong class="contact-schedule">Понедельник — пятница: 09:00–18:00.<br>Суббота и воскресенье: по предварительному согласованию.<br>Приём осуществляется по предварительной записи.</strong></div>
      <div class="contact-item"><span>Лицензия</span><strong data-license>ЛО-39-01-001883 от 12.03.2018 г., выдана Министерством здравоохранения Калининградской области</strong></div>
     </div>
     <div class="contact-actions">

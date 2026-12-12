@@ -12,7 +12,8 @@
 - Git-репозиторий: инициализирован, ветка `main`
 - GitHub-репозиторий: `https://github.com/IvaRiven/stomatology-site`
 - GitHub Pages (старый вариант, может оставаться активным): `https://ivariven.github.io/stomatology-site/`
-- **Рабочий сайт на Яндекс Облаке:** `https://d5d6fbvg9df5q86heboo.0ly8ed4d.apigw.yandexcloud.net/`
+- **Основной адрес сайта:** `https://stomkabinet39.ru/` (`www.stomkabinet39.ru` перенаправляет на него)
+- **Служебный адрес шлюза (запасной):** `https://d5d6fbvg9df5q86heboo.0ly8ed4d.apigw.yandexcloud.net/`
 - Неотслеживаемый файл: `assets/photo_2026-11-30_17-54-19.jpg` (на GitHub нет, намеренно не удалялся)
 
 ### Состав проекта
@@ -59,6 +60,11 @@
 | Бакет заявок | `stomatology-leads-ivariven-2026` | Приватный, заявки в `leads/*.json` |
 | Функция | `stomatology-contact` | Node.js 22, entrypoint `index.handler`, ID `d4es0ckkkcq8tris0v03` |
 | API Gateway | `stomatology-gateway` | ID `d5d6fbvg9df5q86heboo`, домен `d5d6fbvg9df5q86heboo.0ly8ed4d.apigw.yandexcloud.net` |
+| Домен | `stomkabinet39.ru` | Регистратор — Beget (`BEGET-RU`), создан 2026-12-12, оплачен до 2027-12-12. Делегирован на `ns1.yandexcloud.net`, `ns2.yandexcloud.net` |
+| DNS-зона | `stomkabinet39`, ID `dnsblavhr90qm6p02884` | Публичная зона в каталоге `stomatology`. ANAME корня → служебный домен шлюза |
+| Сертификат | `stomkabinet39-cert`, ID `fpqp2du9gpvlp87db547` | Let's Encrypt из Certificate Manager, домены `stomkabinet39.ru` и `www.stomkabinet39.ru`, статус `ISSUED`, действителен до 2027-03-12 (управляемый, продлевается автоматически). CNAME-записи `_acme-challenge.*` удалять нельзя |
+| Подключённый домен шлюза | `stomkabinet39.ru` | `attached_domains` у шлюза; второй custom domain недоступен из-за квоты аккаунта `serverless.apiGatewaysDomains.count = 1` |
+| Redirect-бакет `www` | `www.stomkabinet39.ru` | Отдельный публичный бакет Object Storage с `redirectAllRequests` на `https://stomkabinet39.ru`; HTTPS настроен тем же сертификатом через `bucket set-https`. DNS: `www` CNAME → `www.stomkabinet39.ru.website.yandexcloud.net` |
 | Статический доступ S3 |Access key создан через `yc iam access-key create`, **секрет в этом файле не хранится** | Переменные `AWS_ACCESS_KEY_ID` / `AWS_SECRET_ACCESS_KEY` заданы в версии функции |
 
 ### Важно про security
@@ -431,7 +437,7 @@ cd stomatology-site
 2. **Изменения в GitHub НЕ попадают автоматически на сайт Яндекса.** Нужно либо вручную загрузить файлы по инструкции из раздела 4, либо настроить GitHub Actions (пока не настроено).
 3. `site-data.js` до сих пор содержит плейсхолдеры `[Укажите ...]` и демо-ссылки на мессенджеры — перед показом пациентам заполнить.
 4. Фото врача — демонстрационное и не соответствует пропорции 3:4; заменить.
-5. На бесплатном тарифе нет собственного домена. Домен `.ru` покупается отдельно (~800 ₽/год) — это не хостинг.
+5. Собственный домен `stomkabinet39.ru` зарегистрирован в Beget: 199 ₽ за первый год, продление — 420 ₽/год. DNS-зона в Yandex Cloud тарифицируется отдельно (~43 ₽/мес). Не удаляйте зону, CNAME-записи `_acme-challenge.*`, сертификат и redirect-бакет `www.stomkabinet39.ru` — иначе перестанут работать HTTPS и автопродление сертификата. В Beget следите за автопродлением домена и не привязывайте карту к хостингу «Старт».
 6. Free tier constants: 1 ГБ Object Storage, 100 ГБ исходящего трафика, 1 млн вызовов функций, 100 тыс. запросов API Gateway в месяц. Лимиты обнуляются каждый календарный месяц.
 7. `ИНСТРУКЦИЯ.txt` в корне — старая инструкция для владельца; актуальная техническая информация — этот файл.
 8. Файл `deploy/` добавлен в Git, но **не содержит секретов** — только IDs и шаблоны.
@@ -444,7 +450,7 @@ cd stomatology-site
 2. `yc config list` → убедиться, что cloud-id/folder-id те, что в разделе 2.
 3. Если нет — `yc init` по разделу 3.2.
 4. `gh auth status` → убедиться, что вход в GitHub есть.
-5. Открыть сайт: `https://d5d6fbvg9df5q86heboo.0ly8ed4d.apigw.yandexcloud.net/`
+5. Открыть сайт: `https://stomkabinet39.ru/` (запасной служебный адрес — `https://d5d6fbvg9df5q86heboo.0ly8ed4d.apigw.yandexcloud.net/`)
 6. Проверить заявки: раздел 5.
 7. Для изменений — раздел 4 (сайт) или раздел 6 (функция).
 8. Для работы с кодом — раздел 7 (GitHub).

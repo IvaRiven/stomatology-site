@@ -1,0 +1,6 @@
+{
+  "redirectAllRequests": {
+    "protocol": "PROTOCOL_HTTPS",
+    "hostname": "stomkabinet39.ru"
+  }
+}
